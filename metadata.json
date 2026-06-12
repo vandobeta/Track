@@ -1,0 +1,6 @@
+{
+  "name": "Probox Fleet",
+  "description": "Bespoke B2B asset-protection app for Toyota Probox fleets connecting to Flespi Telematics Hub API.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
