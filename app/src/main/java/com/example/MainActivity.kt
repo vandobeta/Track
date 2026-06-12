@@ -109,8 +109,8 @@ fun FrostedGlassScreen(modifier: Modifier = Modifier) {
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = "FLESPI GATEWAY: CONNECTED",
-                    color = PureWhite.copy(alpha = 0.6f),
+                    text = if (isTrackerOnline) "FLESPI GATEWAY: CONNECTED" else "FLESPI GATEWAY: DISCONNECTED",
+                    color = if (isTrackerOnline) PureWhite.copy(alpha = 0.6f) else NeonRed,
                     fontSize = 10.sp,
                     fontWeight = FontWeight.Medium,
                     letterSpacing = 1.sp
@@ -122,11 +122,11 @@ fun FrostedGlassScreen(modifier: Modifier = Modifier) {
                     Box(
                         modifier = Modifier
                             .size(8.dp)
-                            .background(NeonGreen, CircleShape)
+                            .background(if (isTrackerOnline) NeonGreen else NeonRed, CircleShape)
                             // Simulate shadow via a slightly larger transparent box behind it if needed
                     )
                     Text(
-                        text = "LIVE DATA STREAM",
+                        text = if (isLiveView) (if (isTrackerOnline) "LIVE DATA STREAM" else "OFFLINE") else "HISTORICAL DATA",
                         color = PureWhite.copy(alpha = 0.6f),
                         fontSize = 10.sp,
                         fontWeight = FontWeight.Medium,
@@ -219,6 +219,8 @@ fun FrostedGlassScreen(modifier: Modifier = Modifier) {
                 AndroidView(
                     factory = { ctx ->
                         org.osmdroid.config.Configuration.getInstance().userAgentValue = ctx.packageName
+                        org.osmdroid.config.Configuration.getInstance().osmdroidTileCache = java.io.File(ctx.cacheDir, "osmdroid").also { it.mkdirs() }
+                        org.osmdroid.config.Configuration.getInstance().osmdroidBasePath = ctx.filesDir
                         MapView(ctx).apply {
                             setTileSource(googleNormal)
                             setMultiTouchControls(true)

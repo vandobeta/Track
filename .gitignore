@@ -16,3 +16,10 @@
 local.properties
 .env
 debug.keystore
+
+# Allow APKs
+!*.apk
+!/releases/
+!/releases/*.apk
+!/app/build/outputs/apk/**/*.apk
+!/app/build/outputs/apk/debug/*.apk

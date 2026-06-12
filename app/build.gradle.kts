@@ -17,8 +17,7 @@ android {
     versionCode = 1
     versionName = "1.0"
     
-    buildConfigField("String", "FLESPI_TOKEN", "\"qsvuip63R8LzqXOMNImmt00EoU9O0khpj0O8j5NjLFB9AGFYiTr8nJh9Kc2gfi4y\"")
-
+    
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
   }
 
@@ -121,4 +120,12 @@ dependencies {
   debugImplementation(libs.androidx.compose.ui.tooling)
   "ksp"(libs.androidx.room.compiler)
   "ksp"(libs.moshi.kotlin.codegen)
+}
+
+tasks.register<Copy>("copyApkToReleases") {
+    // We will just run this task manually or it can be called explicitly
+    dependsOn("assembleDebug")
+    from(layout.buildDirectory.dir("outputs/apk/debug"))
+    include("*.apk")
+    into(rootProject.layout.projectDirectory.dir("releases"))
 }
